@@ -27,6 +27,7 @@ Forward Deployed Engineering engagements, and proving value.
 
 ## Roadmap
 
+- [x] Use-case scorecard: rubric, template and scoring script
 - [ ] v0.1.0 — Enterprise MCP server starter
 - [ ] v0.2.0 — FDE engagement playbook
 - [ ] v0.3.0 — AI use-case review agent skill

@@ -48,7 +48,7 @@ jobs:
       - name: Test
         run: |
           if find . -name "test_*.py" | grep -q .; then
-            uvx pytest
+            uvx --with pyyaml pytest
           else
             echo "No Python tests yet"
           fi

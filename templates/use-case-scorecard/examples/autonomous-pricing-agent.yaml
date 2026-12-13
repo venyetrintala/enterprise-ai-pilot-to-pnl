@@ -1,0 +1,27 @@
+name: Autonomous pricing agent
+owner: Unassigned
+summary: >
+  An agent that changes list prices daily based on competitor prices and
+  demand signals, with no human approval step.
+
+scores:
+  value:
+    business_impact:      { score: 4, evidence: "Margin upside is large if it works" }
+    measurability:        { score: 2, evidence: "No agreed baseline; price effects mix with seasonality" }
+    strategic_fit:        { score: 3, evidence: "Interesting, but not on this year's plan" }
+  feasibility:
+    data_readiness:       { score: 2, evidence: "Competitor price feed is incomplete and unreliable" }
+    technical_complexity: { score: 2, evidence: "Needs forecasting, guardrails and rollback" }
+    integration:          { score: 2, evidence: "Pricing system changes need a release cycle" }
+  risk:
+    data_sensitivity:     { score: 4, evidence: "Mostly public and internal sales data" }
+    error_impact:         { score: 1, evidence: "A bad price goes straight to every customer" }
+    regulatory_exposure:  { score: 2, evidence: "Pricing rules differ by market" }
+  adoption:
+    workflow_fit:         { score: 2, evidence: "Pricing team approves changes manually today" }
+    executive_sponsor:    { score: 1, evidence: "No owner has agreed to be accountable" }
+    user_readiness:       { score: 2, evidence: "Pricing team sees it as a threat" }
+
+known_risks:
+  - No human in the loop for changes customers see immediately
+  - Hard to explain any single price decision to customers or regulators

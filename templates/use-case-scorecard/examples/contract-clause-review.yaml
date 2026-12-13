@@ -1,0 +1,27 @@
+name: Contract clause review
+owner: General Counsel
+summary: >
+  Flags non-standard clauses in incoming vendor contracts against the
+  company's playbook, so lawyers focus on the clauses that matter.
+
+scores:
+  value:
+    business_impact:      { score: 4, evidence: "Legal review is the main delay in vendor onboarding" }
+    measurability:        { score: 3, evidence: "Review time is estimated, not tracked per contract" }
+    strategic_fit:        { score: 4, evidence: "Faster procurement is a priority for operations" }
+  feasibility:
+    data_readiness:       { score: 3, evidence: "Clause playbook exists but is spread across documents" }
+    technical_complexity: { score: 3, evidence: "Long documents; needs careful clause extraction" }
+    integration:          { score: 3, evidence: "Contract system has a limited API" }
+  risk:
+    data_sensitivity:     { score: 2, evidence: "Confidential commercial terms" }
+    error_impact:         { score: 2, evidence: "A missed clause could carry real liability" }
+    regulatory_exposure:  { score: 3, evidence: "Some contracts touch data-protection terms" }
+  adoption:
+    workflow_fit:         { score: 4, evidence: "Output is a marked-up list lawyers already produce by hand" }
+    executive_sponsor:    { score: 4, evidence: "General Counsel requested it" }
+    user_readiness:       { score: 3, evidence: "Lawyers want proof of accuracy before relying on it" }
+
+known_risks:
+  - Model must run in an environment approved for confidential documents
+  - Accuracy must be measured against a labeled set of past contracts
