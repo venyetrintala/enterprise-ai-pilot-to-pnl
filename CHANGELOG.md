@@ -4,6 +4,7 @@ Newest first. Versions follow [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- MCP starter: `ALLOWED_HOSTS` accepts full URLs and is case-insensitive; rejected hosts are written to the audit log; troubleshooting table in the README
 - MCP server starter: API-key authentication (hashed keys, constant-time check, fails closed), JSON audit log with redaction, per-client token-bucket rate limits, HTTP transport with body limits and DNS rebinding protection, safe error handling, validated configuration, key generator, Dockerfile (non-root, health check); 48 tests; CI builds and checks the container
 - MCP server starter (TypeScript): stdio server with `search_products`, `get_product` and `list_categories` over a fictional catalog; validated inputs, output schemas, read-only annotations; 22 unit and end-to-end tests; CI job for lint, test and build
 - Use-case scorecard: 12-criterion rubric across Value, Feasibility, Risk and Adoption; YAML template; `score.py` with ranked table, one-page summaries, JSON output and decision gates; three sample use cases; tests

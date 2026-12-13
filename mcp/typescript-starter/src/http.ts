@@ -14,6 +14,7 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 import type { AuditLogger } from "./audit.js";
 import { type ApiKeyEntry, authenticate } from "./auth.js";
 import type { Product } from "./catalog.js";
+import { normalizeHost } from "./config.js";
 import type { TokenBucketLimiter } from "./rateLimit.js";
 import { createServer } from "./server.js";
 
@@ -63,7 +64,14 @@ export function createHttpApp(options: HttpOptions): Server {
       sendJsonRpcError(res, 404, "Not found");
       return;
     }
-    if (options.allowedHosts && !options.allowedHosts.includes(req.headers.host ?? "")) {
+    const host = normalizeHost(req.headers.host ?? "");
+    if (options.allowedHosts && !options.allowedHosts.map(normalizeHost).includes(host)) {
+      options.audit?.log({
+        event: "auth",
+        client_id: "anonymous",
+        outcome: "auth_denied",
+        detail: `host not allowed: ${host.slice(0, 100)} (check ALLOWED_HOSTS)`,
+      });
       sendJsonRpcError(res, 403, "Host not allowed");
       return;
     }

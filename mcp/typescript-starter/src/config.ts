@@ -5,6 +5,19 @@
  */
 import { z } from "zod";
 
+/**
+ * Reduce a host setting to the bare form a Host header uses, so common
+ * slips still work: "https://example.com/" becomes "example.com".
+ */
+export function normalizeHost(value: string): string {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/^[a-z]+:\/\//, "")
+    .replace(/\/.*$/, "")
+    .replace(/:(80|443)$/, "");
+}
+
 const ConfigSchema = z.object({
   MCP_TRANSPORT: z.enum(["stdio", "http"]).default("stdio"),
   HOST: z.string().default("127.0.0.1"),
@@ -12,7 +25,7 @@ const ConfigSchema = z.object({
   ALLOWED_HOSTS: z
     .string()
     .optional()
-    .transform((s) => (s ? s.split(",").map((h) => h.trim()).filter(Boolean) : undefined)),
+    .transform((s) => (s ? s.split(",").map(normalizeHost).filter(Boolean) : undefined)),
   MCP_API_KEYS: z.string().optional(),
   CATALOG_PATH: z.string().optional(),
   AUDIT_LOG_PATH: z.string().optional(),

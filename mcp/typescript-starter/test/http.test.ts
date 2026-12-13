@@ -137,6 +137,30 @@ describe("http transport", () => {
     });
     expect(res.status).toBe(403);
     guarded.closeAllConnections();
+  });
+
+  it("accepts an allowed host written as a URL, and logs rejected hosts", async () => {
+    const auditSink = memorySink();
+    const allowedHosts = ["mcp.example.com"];
+    const guarded = createHttpApp({
+      catalog,
+      apiKeys: parseApiKeys(`analyst:${hashKey(KEY)}`),
+      allowedHosts,
+      audit: new AuditLogger(auditSink),
+    });
+    await new Promise<void>((resolve) => guarded.listen(0, "127.0.0.1", resolve));
+    const port = (guarded.address() as AddressInfo).port;
+    const url = `http://127.0.0.1:${port}/mcp`;
+
+    expect((await fetch(url, { method: "POST", body: "{}" })).status).toBe(403);
+    expect(auditSink.events()).toContainEqual(
+      expect.objectContaining({ detail: expect.stringContaining(`host not allowed: 127.0.0.1:${port}`) }),
+    );
+
+    // Written as a full URL with a trailing slash, it still matches. 401 = host passed, key missing.
+    allowedHosts.push(`https://127.0.0.1:${port}/`);
+    expect((await fetch(url, { method: "POST", body: "{}" })).status).toBe(401);
+    guarded.closeAllConnections();
     await new Promise<void>((resolve) => guarded.close(() => resolve()));
   });
 });

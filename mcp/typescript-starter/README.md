@@ -15,7 +15,7 @@ Requires Node.js 20+ and pnpm (`npm install -g pnpm`).
 ```bash
 cd mcp/typescript-starter
 pnpm install
-pnpm test        # 48 tests: unit, security and end-to-end MCP calls
+pnpm test        # 50 tests: unit, security and end-to-end MCP calls
 pnpm build
 ```
 
@@ -86,6 +86,14 @@ docker run -p 3000:3000 -e MCP_API_KEYS="sales-assistant:<hash>" enterprise-mcp-
 ```
 
 The image runs as a non-root user and has a health check on `/healthz`.
+
+### Troubleshooting
+
+| Response | Cause | Fix |
+| --- | --- | --- |
+| 403 "Host not allowed" | `ALLOWED_HOSTS` doesn't match the address clients use | Set it to the bare hostname, e.g. `my-app.onrender.com`. The audit log shows the host that was rejected. |
+| 401 "Unauthorized" | Missing key, or key doesn't match `MCP_API_KEYS` | Send `Authorization: Bearer <key>`; check the config entry has no spaces |
+| Timeout on first call | Free hosting tiers sleep when idle | Retry after a minute, or use an always-on instance |
 
 ## Tools
 

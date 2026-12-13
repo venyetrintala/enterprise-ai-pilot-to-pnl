@@ -113,6 +113,13 @@ describe("config", () => {
     expect(() => loadConfig({ PORT: "99999" })).toThrow(/Invalid configuration/);
   });
 
+  it("normalizes allowed hosts written as URLs", () => {
+    expect(
+      loadConfig({ ALLOWED_HOSTS: "https://My-App.onrender.com/, http://localhost:3000/mcp, example.com:443" })
+        .ALLOWED_HOSTS,
+    ).toEqual(["my-app.onrender.com", "localhost:3000", "example.com"]);
+  });
+
   it("parses allowed hosts", () => {
     expect(loadConfig({ ALLOWED_HOSTS: "localhost:3000, example.com" }).ALLOWED_HOSTS).toEqual([
       "localhost:3000",
