@@ -5,61 +5,53 @@ on:
     branches: [main]
   pull_request:
 
+# Least privilege: jobs can read the repo and nothing else.
 permissions:
   contents: read
+
+# Third-party actions are pinned to exact commits so a changed tag can't
+# slip new code into this workflow. The comment shows the version.
 
 jobs:
   secrets:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Scan for secrets
-        uses: gitleaks/gitleaks-action@v2
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   markdown:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
       - name: Check Markdown links
-        uses: lycheeverse/lychee-action@v2
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
         with:
           args: --offline --no-progress "**/*.md"
-
-  typescript:
-    runs-on: ubuntu-latest
-    if: hashFiles('mcp/typescript-starter/package.json') != ''
-    defaults:
-      run:
-        working-directory: mcp/typescript-starter
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 9
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-          cache-dependency-path: mcp/typescript-starter/pnpm-lock.yaml
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm lint
-      - run: pnpm test
 
   python:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
       - name: Lint
         run: uvx ruff check .
       - name: Test
         run: |
-          if find . -name "test_*.py" -not -path "./node_modules/*" | grep -q .; then
+          if find . -name "test_*.py" | grep -q .; then
             uvx pytest
           else
             echo "No Python tests yet"
           fi
+
+  # A TypeScript job (lint + test for mcp/typescript-starter) is added in
+  # week 3, when that starter has a package.json.

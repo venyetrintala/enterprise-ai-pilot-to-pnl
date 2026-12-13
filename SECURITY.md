@@ -5,9 +5,9 @@ Review and harden any code before you deploy it.
 
 ## Reporting a vulnerability
 
-Please report security issues privately through GitHub's
-"Report a vulnerability" button on the Security tab of this repo.
-Do not open a public issue. I aim to respond within seven days.
+Please report security issues privately using the "Report a vulnerability"
+button on this repo's Security tab. Do not open a public issue.
+I'll respond as soon as I can.
 
 ## Secrets
 
