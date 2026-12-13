@@ -4,5 +4,6 @@ Newest first. Versions follow [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- MCP server starter (TypeScript): stdio server with `search_products`, `get_product` and `list_categories` over a fictional catalog; validated inputs, output schemas, read-only annotations; 22 unit and end-to-end tests; CI job for lint, test and build
 - Use-case scorecard: 12-criterion rubric across Value, Feasibility, Risk and Adoption; YAML template; `score.py` with ranked table, one-page summaries, JSON output and decision gates; three sample use cases; tests
 - Repo structure, README, license and CI

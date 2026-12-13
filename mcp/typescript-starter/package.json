@@ -1,0 +1,32 @@
+{
+  "name": "enterprise-mcp-starter",
+  "version": "0.1.0",
+  "description": "An MCP server starter with the parts enterprises need: validated inputs, structured outputs and read-only tools over a sample catalog.",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "enterprise-mcp-starter": "dist/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "lint": "tsc --noEmit",
+    "test": "vitest run",
+    "inspect": "npx @modelcontextprotocol/inspector tsx src/index.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "tsx": "^4.23.16",
+    "typescript": "^5",
+    "vitest": "^4"
+  }
+}

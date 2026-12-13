@@ -1,0 +1,17 @@
+{
+  "_note": "Fictional sample data for demos and tests. Replace with your own system of record.",
+  "products": [
+    { "sku": "ACME-1001", "name": "Standing Desk Pro", "category": "Furniture", "description": "Electric sit-stand desk with memory presets and a 120 kg load rating.", "price_usd": 649.0, "in_stock": true, "tags": ["ergonomic", "office", "adjustable"] },
+    { "sku": "ACME-1002", "name": "Task Chair Mesh", "category": "Furniture", "description": "Breathable mesh office chair with adjustable lumbar support.", "price_usd": 329.0, "in_stock": true, "tags": ["ergonomic", "office", "seating"] },
+    { "sku": "ACME-1003", "name": "Monitor Arm Dual", "category": "Furniture", "description": "Clamp-mounted arm for two monitors up to 32 inches.", "price_usd": 149.0, "in_stock": false, "tags": ["ergonomic", "desk", "display"] },
+    { "sku": "ACME-2001", "name": "Noise-Canceling Headset", "category": "Audio", "description": "Wireless headset with dual microphones for calls in open offices.", "price_usd": 199.0, "in_stock": true, "tags": ["calls", "wireless", "office"] },
+    { "sku": "ACME-2002", "name": "Conference Speakerphone", "category": "Audio", "description": "USB and Bluetooth speakerphone for rooms of up to eight people.", "price_usd": 279.0, "in_stock": true, "tags": ["calls", "meeting room", "wireless"] },
+    { "sku": "ACME-3001", "name": "4K Webcam", "category": "Video", "description": "4K webcam with auto-framing and a privacy shutter.", "price_usd": 159.0, "in_stock": true, "tags": ["calls", "camera", "privacy"] },
+    { "sku": "ACME-3002", "name": "Meeting Room Camera Bar", "category": "Video", "description": "All-in-one camera, microphone and speaker bar for medium rooms.", "price_usd": 899.0, "in_stock": false, "tags": ["calls", "meeting room", "camera"] },
+    { "sku": "ACME-4001", "name": "USB-C Docking Station", "category": "Accessories", "description": "Single-cable dock with two display outputs, Ethernet and 100 W charging.", "price_usd": 229.0, "in_stock": true, "tags": ["laptop", "desk", "display"] },
+    { "sku": "ACME-4002", "name": "Wireless Keyboard and Mouse", "category": "Accessories", "description": "Quiet low-profile keyboard and mouse set with a single receiver.", "price_usd": 89.0, "in_stock": true, "tags": ["desk", "wireless", "office"] },
+    { "sku": "ACME-4003", "name": "Laptop Privacy Screen", "category": "Accessories", "description": "Magnetic filter that limits viewing angles on 14-inch laptops.", "price_usd": 59.0, "in_stock": true, "tags": ["laptop", "privacy", "travel"] },
+    { "sku": "ACME-5001", "name": "Hardware Security Key", "category": "Security", "description": "FIDO2 security key for phishing-resistant sign-in, USB-C and NFC.", "price_usd": 55.0, "in_stock": true, "tags": ["security", "sign-in", "privacy"] },
+    { "sku": "ACME-5002", "name": "Cable Lock", "category": "Security", "description": "Keyed cable lock for laptops and docking stations.", "price_usd": 35.0, "in_stock": false, "tags": ["security", "laptop", "office"] }
+  ]
+}
