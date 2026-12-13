@@ -8,10 +8,16 @@
  * - Read-only tools say so in their annotations, so clients can auto-approve
  *   them safely.
  * - "Not found" is a normal result with isError, not a thrown exception.
+ * - Every call passes through one guard that applies the rate limit, writes
+ *   the audit record and hides internal error details from the client.
  */
+import type { AuthInfo } from "@modelcontextprotocol/sdk/server/auth/types.js";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
+import type { AuditLogger } from "./audit.js";
 import { getProduct, listCategories, type Product, ProductSchema, searchProducts } from "./catalog.js";
+import type { TokenBucketLimiter } from "./rateLimit.js";
 
 export const SERVER_NAME = "enterprise-mcp-starter";
 export const SERVER_VERSION = "0.1.0";
@@ -33,7 +39,51 @@ function oneLine(p: Product): string {
   return `${p.sku} · ${p.name} · ${formatPrice(p.price_usd)} · ${stock}`;
 }
 
-export function createServer(catalog: Product[]): McpServer {
+export interface ServerContext {
+  audit?: AuditLogger;
+  limiter?: TokenBucketLimiter;
+  /** Client id when the transport has no authentication (stdio). */
+  defaultClientId?: string;
+}
+
+function errorResult(text: string): CallToolResult {
+  return { isError: true, content: [{ type: "text", text }] };
+}
+
+export function createServer(catalog: Product[], ctx: ServerContext = {}): McpServer {
+  /** Wrap a tool handler with rate limiting, audit logging and safe error handling. */
+  function guard<A>(tool: string, handler: (args: A) => Promise<CallToolResult>) {
+    return async (args: A, extra: { authInfo?: AuthInfo }): Promise<CallToolResult> => {
+      const clientId = extra.authInfo?.clientId ?? ctx.defaultClientId ?? "local";
+      const started = performance.now();
+      const record = (outcome: "ok" | "error" | "rate_limited", detail?: string) =>
+        ctx.audit?.log({
+          event: "tool_call",
+          client_id: clientId,
+          tool,
+          args,
+          outcome,
+          duration_ms: Math.round(performance.now() - started),
+          ...(detail ? { detail } : {}),
+        });
+
+      const decision = ctx.limiter?.take(clientId);
+      if (decision && !decision.allowed) {
+        record("rate_limited");
+        return errorResult(`Rate limit exceeded. Try again in ${decision.retryAfterSeconds} second(s).`);
+      }
+      try {
+        const result = await handler(args);
+        record(result.isError ? "error" : "ok");
+        return result;
+      } catch (err) {
+        // Full detail goes to the audit log; the client gets a generic message.
+        record("error", err instanceof Error ? err.message : String(err));
+        return errorResult("Internal error. The details have been logged.");
+      }
+    };
+  }
+
   const server = new McpServer(
     { name: SERVER_NAME, version: SERVER_VERSION },
     {
@@ -68,7 +118,7 @@ export function createServer(catalog: Product[]): McpServer {
       },
       annotations: READ_ONLY,
     },
-    async ({ query, category, max_price_usd, in_stock_only, limit }) => {
+    guard("search_products", async ({ query, category, max_price_usd, in_stock_only, limit }) => {
       const result = searchProducts(catalog, {
         query,
         category,
@@ -84,7 +134,7 @@ export function createServer(catalog: Product[]): McpServer {
         content: [{ type: "text", text: [header, ...result.products.map(oneLine)].join("\n") }],
         structuredContent: { ...result },
       };
-    },
+    }),
   );
 
   server.registerTool(
@@ -102,7 +152,7 @@ export function createServer(catalog: Product[]): McpServer {
       outputSchema: { product: ProductSchema },
       annotations: READ_ONLY,
     },
-    async ({ sku }) => {
+    guard("get_product", async ({ sku }) => {
       const product = getProduct(catalog, sku);
       if (!product) {
         return {
@@ -114,7 +164,7 @@ export function createServer(catalog: Product[]): McpServer {
         content: [{ type: "text", text: `${oneLine(product)}\n${product.description}` }],
         structuredContent: { product },
       };
-    },
+    }),
   );
 
   server.registerTool(
@@ -122,16 +172,17 @@ export function createServer(catalog: Product[]): McpServer {
     {
       title: "List categories",
       description: "List the product categories in the catalog.",
+      inputSchema: {},
       outputSchema: { categories: z.array(z.string()) },
       annotations: READ_ONLY,
     },
-    async () => {
+    guard("list_categories", async () => {
       const categories = listCategories(catalog);
       return {
         content: [{ type: "text", text: categories.join("\n") }],
         structuredContent: { categories },
       };
-    },
+    }),
   );
 
   return server;

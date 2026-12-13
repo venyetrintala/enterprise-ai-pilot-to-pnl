@@ -28,8 +28,7 @@ Forward Deployed Engineering engagements, and proving value.
 ## Roadmap
 
 - [x] Use-case scorecard: rubric, template and scoring script
-- [x] MCP server starter: core server, sample tools and tests
-- [ ] v0.1.0 — Enterprise MCP server starter with auth, audit logs and rate limits
+- [x] v0.1.0 — Enterprise MCP server starter with auth, audit logs and rate limits
 - [ ] v0.2.0 — FDE engagement playbook
 - [ ] v0.3.0 — AI use-case review agent skill
 - [ ] v0.4.0 — Model fallback routing

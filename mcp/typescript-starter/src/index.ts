@@ -1,28 +1,54 @@
 #!/usr/bin/env node
 /**
- * Entry point: runs the server over stdio, the transport desktop clients
- * such as Claude Desktop and Claude Code use for local servers.
+ * Entry point.
  *
- * stdout carries the MCP protocol, so all logging goes to stderr.
+ * - stdio (default): for local clients such as Claude Desktop and Claude Code.
+ *   The user's own machine is the trust boundary, so there is no API key.
+ * - http: for remote clients. Requires API keys; refuses to start without them.
+ *
+ * Both modes apply rate limits and write an audit log. In stdio mode,
+ * stdout carries the protocol, so all logging goes to stderr or a file.
  */
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { AuditLogger, fileSink, stderrSink } from "./audit.js";
+import { parseApiKeys } from "./auth.js";
 import { loadCatalog } from "./catalog.js";
+import { loadConfig } from "./config.js";
+import { createHttpApp } from "./http.js";
+import { TokenBucketLimiter } from "./rateLimit.js";
 import { createServer, SERVER_NAME, SERVER_VERSION } from "./server.js";
 
 async function main(): Promise<void> {
-  const catalogPath = process.env.CATALOG_PATH;
-  const catalog = catalogPath ? loadCatalog(catalogPath) : loadCatalog();
-  const server = createServer(catalog);
+  const config = loadConfig();
+  const catalog = config.CATALOG_PATH ? loadCatalog(config.CATALOG_PATH) : loadCatalog();
+  const audit = new AuditLogger(config.AUDIT_LOG_PATH ? fileSink(config.AUDIT_LOG_PATH) : stderrSink);
+  const limiter = new TokenBucketLimiter({
+    capacity: config.RATE_LIMIT_CAPACITY,
+    refillPerSecond: config.RATE_LIMIT_PER_SECOND,
+  });
+  const banner = `${SERVER_NAME} ${SERVER_VERSION} with ${catalog.length} products`;
 
+  if (config.MCP_TRANSPORT === "http") {
+    const apiKeys = parseApiKeys(config.MCP_API_KEYS);
+    const app = createHttpApp({ catalog, apiKeys, audit, limiter, allowedHosts: config.ALLOWED_HOSTS });
+    app.listen(config.PORT, config.HOST, () => {
+      console.error(`${banner} listening on http://${config.HOST}:${config.PORT}/mcp (${apiKeys.length} client keys)`);
+    });
+    const shutdown = () => app.close(() => process.exit(0));
+    process.on("SIGINT", shutdown);
+    process.on("SIGTERM", shutdown);
+    return;
+  }
+
+  const server = createServer(catalog, { audit, limiter, defaultClientId: "local" });
   const shutdown = async () => {
     await server.close();
     process.exit(0);
   };
   process.on("SIGINT", shutdown);
   process.on("SIGTERM", shutdown);
-
   await server.connect(new StdioServerTransport());
-  console.error(`${SERVER_NAME} ${SERVER_VERSION} running on stdio with ${catalog.length} products`);
+  console.error(`${banner} running on stdio`);
 }
 
 main().catch((err: unknown) => {

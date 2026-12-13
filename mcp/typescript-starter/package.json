@@ -1,7 +1,7 @@
 {
   "name": "enterprise-mcp-starter",
   "version": "0.1.0",
-  "description": "An MCP server starter with the parts enterprises need: validated inputs, structured outputs and read-only tools over a sample catalog.",
+  "description": "An MCP server starter with the parts enterprises need: API-key auth, audit logging, rate limits, validated inputs and structured outputs.",
   "license": "Apache-2.0",
   "private": true,
   "type": "module",
@@ -14,9 +14,11 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/index.js",
+    "start:http": "MCP_TRANSPORT=http node dist/index.js",
     "dev": "tsx src/index.ts",
     "lint": "tsc --noEmit",
     "test": "vitest run",
+    "generate-key": "tsx scripts/generate-key.ts",
     "inspect": "npx @modelcontextprotocol/inspector tsx src/index.ts"
   },
   "dependencies": {
@@ -28,5 +30,6 @@
     "tsx": "^4.23.16",
     "typescript": "^5",
     "vitest": "^4"
-  }
+  },
+  "packageManager": "pnpm@9.15.9"
 }

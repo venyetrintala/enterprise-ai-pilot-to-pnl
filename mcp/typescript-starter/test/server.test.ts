@@ -6,6 +6,7 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { AuditLogger, memorySink } from "../src/audit.js";
 import { loadCatalog } from "../src/catalog.js";
 import { createServer, MAX_RESULTS } from "../src/server.js";
 
@@ -107,5 +108,37 @@ describe("list_categories", () => {
     const result = await client.callTool({ name: "list_categories", arguments: {} });
     const data = result.structuredContent as { categories: string[] };
     expect(data.categories).toContain("Security");
+  });
+});
+
+describe("guard", () => {
+  async function connectWith(server: ReturnType<typeof createServer>): Promise<Client> {
+    const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+    const c = new Client({ name: "guard-test", version: "1.0.0" });
+    await Promise.all([server.connect(serverTransport), c.connect(clientTransport)]);
+    return c;
+  }
+
+  it("audits local calls under the default client id", async () => {
+    const sink = memorySink();
+    const c = await connectWith(createServer(loadCatalog(), { audit: new AuditLogger(sink), defaultClientId: "local" }));
+    await c.callTool({ name: "get_product", arguments: { sku: "ACME-9999" } });
+    expect(sink.events()[0]).toMatchObject({ client_id: "local", tool: "get_product", outcome: "error" });
+    await c.close();
+  });
+
+  it("hides internal error details from the client but logs them", async () => {
+    const sink = memorySink();
+    const broken = new Proxy([], {
+      get() {
+        throw new Error("database connection refused at 10.0.0.5");
+      },
+    }) as unknown as Parameters<typeof createServer>[0];
+    const c = await connectWith(createServer(broken, { audit: new AuditLogger(sink) }));
+    const result = await c.callTool({ name: "list_categories", arguments: {} });
+    expect(result.isError).toBe(true);
+    expect(JSON.stringify(result.content)).not.toContain("10.0.0.5");
+    expect(sink.events()[0]?.detail).toMatch(/10\.0\.0\.5/);
+    await c.close();
   });
 });
