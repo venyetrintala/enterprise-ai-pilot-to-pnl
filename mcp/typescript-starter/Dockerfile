@@ -1,5 +1,5 @@
 # Remote (HTTP) mode in a container. Build: docker build -t enterprise-mcp-starter .
-FROM node:22-slim AS build
+FROM node:26-slim AS build
 WORKDIR /app
 RUN corepack enable
 COPY package.json pnpm-lock.yaml ./
@@ -8,7 +8,7 @@ COPY tsconfig.json tsconfig.build.json ./
 COPY src ./src
 RUN pnpm build && pnpm prune --prod
 
-FROM node:22-slim
+FROM node:26-slim
 ENV NODE_ENV=production MCP_TRANSPORT=http HOST=0.0.0.0 PORT=3000
 WORKDIR /app
 COPY --from=build /app/node_modules ./node_modules
