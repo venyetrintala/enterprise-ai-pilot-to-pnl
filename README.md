@@ -1,38 +1,57 @@
 # enterprise-ai-pilot-to-pnl
 
-Field-tested tools for getting enterprise AI into production.
+Field-tested tools for taking enterprise AI from pilot to P&L.
 
 Most enterprise AI stalls between a good demo and a measurable result.
-This repo collects the templates, starters and checklists I use to close
-that gap: scoring use cases, deploying MCP servers safely, running
-Forward Deployed Engineering engagements, and proving value.
+This repo collects working tools for closing that gap: deciding which use
+cases deserve money, proving they pay back, and connecting AI to company
+systems in a way security teams will approve.
+
+**New to these ideas?** Read [START-HERE.md](START-HERE.md) first: plain
+explanations, a glossary, and hands-on exercises.
 
 ## What's here
 
-| Folder | Use it when you need to... |
-| --- | --- |
-| [playbooks/](playbooks/) | run an FDE engagement or stand up an AI program |
-| [templates/](templates/) | score a use case, model ROI, plan evals, check governance |
-| [mcp/](mcp/) | ship an MCP server with auth, audit logs and rate limits |
-| [skills/](skills/) | give an agent a repeatable review workflow |
-| [evals/](evals/) | test model output before and after you change it |
-| [snippets/](snippets/) | drop in fallback routing, cost metering, redaction |
-| [examples/](examples/) | see the pieces working together end to end |
+| Tool | Use it to... | Language |
+| --- | --- | --- |
+| [Use-case scorecard](templates/use-case-scorecard/) | Decide Go, Pilot or Park for an AI idea, with the reasoning written down | Python |
+| [ROI model](templates/roi-model/) | Put numbers on it: benefit range, full costs, NPV, payback, and the break-even the pilot must beat | Python |
+| [Enterprise MCP server starter](mcp/typescript-starter/) | Give an AI assistant safe access to an internal system, with auth, audit logs and rate limits | TypeScript |
+
+They work as one flow:
+
+```text
+idea ──► scorecard ──► ROI model ──► pilot with exit criteria ──► MCP server in production
+         (worth it?)    (pays back?)   (beat break-even?)            (secure, auditable)
+```
 
 ## Quick start
 
-1. Score a use case: [`templates/use-case-scorecard/`](templates/use-case-scorecard/)
-2. Stand up an MCP server: [`mcp/typescript-starter/`](mcp/typescript-starter/)
-3. Plan the engagement: [`playbooks/fde-engagement/`](playbooks/fde-engagement/)
+```bash
+git clone https://github.com/venyetrintala/enterprise-ai-pilot-to-pnl
+cd enterprise-ai-pilot-to-pnl
+pip install -r requirements.txt
+
+# Score three sample use cases
+python templates/use-case-scorecard/score.py templates/use-case-scorecard/examples/*.yaml
+
+# Model the ROI of one of them
+python templates/roi-model/roi.py templates/roi-model/examples/support-reply-drafting.yaml
+
+# Run the MCP server's 50 tests (needs Node.js 20+ and pnpm)
+cd mcp/typescript-starter && pnpm install && pnpm test
+```
 
 ## Roadmap
 
 - [x] Use-case scorecard: rubric, template and scoring script
-- [x] v0.1.0 — Enterprise MCP server starter with auth, audit logs and rate limits
-- [ ] v0.2.0 — FDE engagement playbook
-- [ ] v0.3.0 — AI use-case review agent skill
-- [ ] v0.4.0 — Model fallback routing
-- [ ] v0.5.0 — Token and cost metering
+- [x] ROI model: scenarios, payback, break-even, scorecard inputs
+- [x] v0.1.0: Enterprise MCP server starter with auth, audit logs and rate limits
+- [ ] FDE engagement playbook: discovery, scoping, deployment and handoff checklists
+- [ ] AI use-case review agent skill
+- [ ] Model fallback routing
+- [ ] Token and cost metering per client
+- [ ] Evaluation harness and governance checklist
 
 See [CHANGELOG.md](CHANGELOG.md) for what has shipped.
 
@@ -40,6 +59,6 @@ See [CHANGELOG.md](CHANGELOG.md) for what has shipped.
 
 Built by Venkat Yetrintala, technology executive focused on taking
 enterprise AI from pilot to P&L. A personal project, written from scratch
-on my own time. All examples use sample data.
+on my own time. All examples use fictional data.
 
 Licensed under [Apache 2.0](LICENSE). See [NOTICE](NOTICE).

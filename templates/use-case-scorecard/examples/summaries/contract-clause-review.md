@@ -30,4 +30,4 @@ Flags non-standard clauses in incoming vendor contracts against the company's pl
 
 ## Next step
 
-Run a time-boxed pilot (6-8 weeks) that closes the weakest areas above, then re-score.
+Run a time-boxed pilot (6-8 weeks) with exit criteria agreed up front: the break-even improvement from the ROI model, a minimum adoption rate and a quality bar. Close the weakest areas above, then re-score.

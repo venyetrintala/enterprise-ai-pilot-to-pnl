@@ -13,6 +13,7 @@ scores:
     data_readiness:       { score: 2, evidence: "Competitor price feed is incomplete and unreliable" }
     technical_complexity: { score: 2, evidence: "Needs forecasting, guardrails and rollback" }
     integration:          { score: 2, evidence: "Pricing system changes need a release cycle" }
+    run_cost:             { score: 2, evidence: "Needs forecasting infrastructure and a dedicated team to run safely" }
   risk:
     data_sensitivity:     { score: 4, evidence: "Mostly public and internal sales data" }
     error_impact:         { score: 1, evidence: "A bad price goes straight to every customer" }

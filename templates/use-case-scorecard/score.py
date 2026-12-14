@@ -46,6 +46,7 @@ PILLARS: dict[str, dict] = {
             "data_readiness": "The data needed exists, is accessible and good enough",
             "technical_complexity": "Simple to build with today's models and tools",
             "integration": "Fits existing systems, APIs and identity",
+            "run_cost": "Ongoing model, platform and people cost is small next to the benefit",
         },
     },
     "risk": {
@@ -73,8 +74,15 @@ PILOT_THRESHOLD = 3.0
 DECISION_RANK = {"Go": 0, "Pilot": 1, "Park": 2}
 
 NEXT_STEPS = {
-    "Go": "Fund a production build with a named owner, success metric and review date.",
-    "Pilot": "Run a time-boxed pilot (6-8 weeks) that closes the weakest areas above, then re-score.",
+    "Go": (
+        "Fund a production build with a named owner, success metric and a 90-day benefits review "
+        "against the ROI model's base case."
+    ),
+    "Pilot": (
+        "Run a time-boxed pilot (6-8 weeks) with exit criteria agreed up front: the break-even "
+        "improvement from the ROI model, a minimum adoption rate and a quality bar. Close the "
+        "weakest areas above, then re-score."
+    ),
     "Park": "Don't fund now. Revisit when the gaps above are resolved.",
 }
 

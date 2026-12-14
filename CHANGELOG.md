@@ -2,8 +2,14 @@
 
 Newest first. Versions follow [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## v0.1.0 (2026-12-13)
 
+First public release.
+
+- ROI model: low/base/high scenarios with adoption ramp and realization, full build and run costs, NPV, ROI, payback, break-even improvement, suggested scorecard scores; worked example and 21 tests
+- Use-case scorecard: new run-cost criterion; guidance on calibrating thresholds, pilot exit criteria and benefits reviews; examples linked to the ROI model
+- START-HERE guide: glossary, MCP request-flow diagram, learning path and exercises
+- README lists only shipped tools; placeholder folders removed (still on the roadmap); `requirements.txt` for the Python tools
 - MCP starter: `ALLOWED_HOSTS` accepts full URLs and is case-insensitive; rejected hosts are written to the audit log; troubleshooting table in the README
 - MCP server starter: API-key authentication (hashed keys, constant-time check, fails closed), JSON audit log with redaction, per-client token-bucket rate limits, HTTP transport with body limits and DNS rebinding protection, safe error handling, validated configuration, key generator, Dockerfile (non-root, health check); 48 tests; CI builds and checks the container
 - MCP server starter (TypeScript): stdio server with `search_products`, `get_product` and `list_categories` over a fictional catalog; validated inputs, output schemas, read-only annotations; 22 unit and end-to-end tests; CI job for lint, test and build

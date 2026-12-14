@@ -13,6 +13,7 @@ scores:
     data_readiness:       { score: 3, evidence: "Clause playbook exists but is spread across documents" }
     technical_complexity: { score: 3, evidence: "Long documents; needs careful clause extraction" }
     integration:          { score: 3, evidence: "Contract system has a limited API" }
+    run_cost:             { score: 3, evidence: "Long documents make each review costly; needs a private deployment" }
   risk:
     data_sensitivity:     { score: 2, evidence: "Confidential commercial terms" }
     error_impact:         { score: 2, evidence: "A missed clause could carry real liability" }

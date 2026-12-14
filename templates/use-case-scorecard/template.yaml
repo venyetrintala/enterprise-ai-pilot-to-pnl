@@ -9,13 +9,14 @@ summary: ""        # one or two sentences: who uses it, what it does, why it mat
 
 scores:
   value:
-    business_impact:      { score: 0, evidence: "" }
+    business_impact:      { score: 0, evidence: "" }   # tip: ../roi-model suggests this score
     measurability:        { score: 0, evidence: "" }
     strategic_fit:        { score: 0, evidence: "" }
   feasibility:
     data_readiness:       { score: 0, evidence: "" }
     technical_complexity: { score: 0, evidence: "" }
     integration:          { score: 0, evidence: "" }
+    run_cost:             { score: 0, evidence: "" }   # tip: ../roi-model suggests this score
   risk:
     data_sensitivity:     { score: 0, evidence: "" }
     error_impact:         { score: 0, evidence: "" }

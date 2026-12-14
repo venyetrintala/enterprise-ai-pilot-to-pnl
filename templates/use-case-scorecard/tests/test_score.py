@@ -30,6 +30,10 @@ def test_weights_sum_to_one():
     assert sum(p["weight"] for p in score.PILLARS.values()) == pytest.approx(1.0)
 
 
+def test_feasibility_includes_run_cost():
+    assert "run_cost" in score.PILLARS["feasibility"]["criteria"]
+
+
 def test_examples_produce_expected_decisions():
     results = {r.name: r.decision for r in (score.score_use_case(score.load_use_case(p)) for p in EXAMPLES)}
     assert results == {

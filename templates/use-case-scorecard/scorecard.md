@@ -31,6 +31,7 @@ for every score, because a score without evidence is an opinion.
 | Data readiness | Data doesn't exist or can't be accessed | Exists, needs cleanup or new access | Clean, current, accessible |
 | Technical complexity | Research problem; unproven approach | Known pattern with real engineering work | Standard pattern; days to prototype |
 | Integration | Needs new systems or major changes | Workable APIs with some gaps | Plugs into existing systems and identity |
+| Run cost | Running it costs as much as it saves | Run cost is about half the benefit | Run cost is a small fraction of the benefit |
 
 ### Risk (5 = low risk)
 
@@ -50,7 +51,7 @@ for every score, because a score without evidence is an opinion.
 
 ## How the decision is made
 
-1. Each pillar score is the average of its three criteria.
+1. Each pillar score is the average of its criteria (three each, four for Feasibility).
 2. The weighted score combines the pillars using the weights above.
 3. **Go** at 3.8 or higher, **Pilot** from 3.0 to 3.79, **Park** below 3.0.
 4. Gates then cap the decision, because a high average can't hide a blocker:
@@ -61,6 +62,43 @@ for every score, because a score without evidence is an opinion.
 | Any Risk criterion scored 1 | Pilot: mitigate first |
 | Executive sponsor scored 1 | Park: no one owns the outcome |
 | Any pillar averaging below 2.0 | Park |
+
+## Where the numbers come from
+
+Two criteria should come from the [ROI model](../roi-model/), not from
+judgment: **business impact** (net benefit per year) and **run cost** (run
+cost as a share of benefit). The model prints both scores. The rest are
+judgment calls, which is why every score needs a line of evidence.
+
+## Setting the thresholds
+
+The Go and Pilot thresholds (3.8 and 3.0) are a starting point, not a law.
+To calibrate them for your organization:
+
+1. Score five to ten past AI projects whose outcomes you know.
+2. Check where the ones that paid off and the ones that didn't land.
+3. Move the thresholds so the scorecard would have made the calls you now
+   wish you had made, and record why.
+
+Re-check once a year. A threshold nobody can explain is a threshold nobody trusts.
+
+## After the decision
+
+The decision is the start of the work, not the end of it.
+
+| Decision | Agree before starting | Review |
+| --- | --- | --- |
+| **Pilot** | Exit criteria: improvement above the ROI model's break-even, a minimum adoption rate, a quality bar (for example, share of drafts accepted with light edits), and a stop date | At the stop date: scale, extend once with a reason, or stop |
+| **Go** | Benefit owner, success metric, baseline, and the ROI model's base case as the target | 90 days after launch, then quarterly: actual versus base case |
+| **Park** | What would have to change to revisit it | When that change happens, not on a timer |
+
+Stop a pilot when any of these hold at its stop date:
+
+- Measured improvement is below break-even and no change in design would close the gap.
+- Users don't adopt it without being made to.
+- The risk mitigations cost more than the benefit.
+
+Stopping a pilot that missed its criteria is a success of the process, not a failure of the team.
 
 ## Adapting it
 

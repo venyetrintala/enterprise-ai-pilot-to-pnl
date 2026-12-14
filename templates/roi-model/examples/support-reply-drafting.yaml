@@ -1,0 +1,32 @@
+# Fictional example. Same use case as ../use-case-scorecard/examples/support-reply-drafting.yaml
+name: Support reply drafting
+owner: VP Customer Support
+horizon_years: 3
+discount_rate: 0.10
+
+baseline:                    # measured today, before any AI
+  volume_per_year: 240000    # tickets handled
+  minutes_per_unit: 12       # average handle time per ticket
+  loaded_cost_per_hour: 45   # salary + benefits + overhead per agent hour
+
+improvement:                 # share of handle time saved per ticket that uses it
+  low: 0.15
+  base: 0.25
+  high: 0.35
+
+adoption: [0.5, 0.8, 0.9]    # share of tickets using it, by year
+realization: 0.6             # share of saved time that becomes money (avoided hiring, redeployed capacity)
+
+costs:
+  build_one_time: 150000     # integration, retrieval setup, evaluation, security review
+  change_one_time: 30000     # training, rollout, updated quality guidelines
+  model_cost_per_unit: 0.03  # model and retrieval cost per ticket
+  platform_per_year: 24000   # hosting, monitoring, vector store
+  people_per_year: 60000     # part-time owner for evals, prompts and knowledge-base upkeep
+
+other_annual_benefits: []    # e.g. - { name: "Lower agent attrition", amount: 40000 }
+
+assumptions:
+  - Handle time falls at least 25% on tickets where the draft is used (measure in the pilot against a control group)
+  - 60% of saved time turns into avoided hiring as volume grows, not idle time
+  - Knowledge base stays current enough that drafts need light edits, not rewrites

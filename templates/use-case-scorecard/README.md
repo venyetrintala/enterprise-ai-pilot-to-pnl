@@ -8,7 +8,7 @@ portfolio review, or when a pilot needs a clear go/no-go call.
 
 ## Quick start
 
-Requires Python 3.10+ and PyYAML (`pip install pyyaml`).
+Requires Python 3.10+ and the packages in the repo's [`requirements.txt`](../../requirements.txt).
 
 ```bash
 cd templates/use-case-scorecard
@@ -34,17 +34,23 @@ See [the sample summaries](examples/summaries/) for what they look like.
 ## Score your own use case
 
 1. Copy [`template.yaml`](template.yaml) and give it your use case's name.
-2. Score all twelve criteria 1–5 using the anchors in [`scorecard.md`](scorecard.md), with one line of evidence each.
+2. Score all thirteen criteria 1–5 using the anchors in [`scorecard.md`](scorecard.md), with one line of evidence each.
 3. Run `python score.py your-file.yaml --summary-dir summaries`.
 4. Bring the summary to the funding conversation, not the raw scores.
 
 ## How it decides
 
-Four pillars, weighted: **Value 35%**, **Feasibility 25%**, **Risk 20%**,
-**Adoption 20%**. A weighted score of 3.8+ is Go, 3.0–3.79 is Pilot, and
+Thirteen criteria in four pillars, weighted: **Value 35%**, **Feasibility
+25%** (including run cost), **Risk 20%**, **Adoption 20%**. A weighted score of 3.8+ is Go, 3.0–3.79 is Pilot, and
 below 3.0 is Park. Gates then cap the decision, so a strong average can't
 hide a blocker such as no baseline metric or no executive sponsor. Details
-are in [`scorecard.md`](scorecard.md).
+are in [`scorecard.md`](scorecard.md), which also covers how to set the
+thresholds and what to agree before a pilot starts (exit criteria) and after
+a Go (benefits reviews).
+
+**Use it with the [ROI model](../roi-model/).** The model calculates two of
+the scores, business impact and run cost, from real numbers, and gives each
+pilot its break-even target.
 
 ## Files
 

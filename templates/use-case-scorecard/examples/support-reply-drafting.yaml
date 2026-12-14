@@ -6,13 +6,14 @@ summary: >
 
 scores:
   value:
-    business_impact:      { score: 4, evidence: "Agents spend about 40% of handle time writing replies" }
+    business_impact:      { score: 4, evidence: "Base case $201K net a year at steady state; 17% break-even (see ../roi-model)" }
     measurability:        { score: 5, evidence: "Handle time and CSAT are already tracked per ticket" }
     strategic_fit:        { score: 4, evidence: "Support cost per ticket is a stated goal this year" }
   feasibility:
     data_readiness:       { score: 4, evidence: "Knowledge base is current; two years of resolved tickets" }
     technical_complexity: { score: 4, evidence: "Retrieval plus drafting; a well-understood pattern" }
     integration:          { score: 4, evidence: "Help desk has an API and a sidebar app framework" }
+    run_cost:             { score: 4, evidence: "Run cost is about 31% of benefit at steady state (see ../roi-model)" }
   risk:
     data_sensitivity:     { score: 3, evidence: "Tickets include names and emails; redact before the model call" }
     error_impact:         { score: 4, evidence: "A human approves every reply" }

@@ -29,4 +29,4 @@ Drafts first replies to inbound support tickets from the knowledge base. An agen
 
 ## Next step
 
-Fund a production build with a named owner, success metric and review date.
+Fund a production build with a named owner, success metric and a 90-day benefits review against the ROI model's base case.
