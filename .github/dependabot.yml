@@ -1,0 +1,25 @@
+# Dependabot opens pull requests when dependencies or CI actions have updates,
+# including security fixes. Grouped and weekly to keep the noise low.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /mcp/typescript-starter
+    schedule:
+      interval: weekly
+    groups:
+      npm-dependencies:
+        patterns: ["*"]
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: docker
+    directory: /mcp/typescript-starter
+    schedule:
+      interval: weekly
