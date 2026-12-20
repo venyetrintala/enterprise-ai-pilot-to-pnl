@@ -10,6 +10,7 @@
  * Both modes apply rate limits and write an audit log. In stdio mode,
  * stdout carries the protocol, so all logging goes to stderr or a file.
  */
+import type { AddressInfo } from "node:net";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { AuditLogger, fileSink, stderrSink } from "./audit.js";
 import { parseApiKeys } from "./auth.js";
@@ -36,8 +37,9 @@ async function main(): Promise<void> {
     const apiKeys = parseApiKeys(config.MCP_API_KEYS);
     const app = createHttpApp({ catalog, apiKeys, audit, limiter, allowedHosts: config.ALLOWED_HOSTS });
     app.listen(config.PORT, config.HOST, () => {
-      // Deliberately says nothing about the configured keys.
-      console.error(`${banner} listening on http://${config.HOST}:${config.PORT}/mcp with API-key authentication`);
+      // Report the address the socket actually bound to, never configuration values.
+      const { address, port } = app.address() as AddressInfo;
+      console.error(`${banner} listening on http://${address}:${port}/mcp with API-key authentication`);
     });
     const shutdown = () => app.close(() => process.exit(0));
     process.on("SIGINT", shutdown);
