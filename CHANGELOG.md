@@ -11,7 +11,6 @@ First public release.
 - ROI model rejects fractional horizons and adoption lists longer than the horizon
 - Dependabot keeps Node 22 and matching type definitions; CI actions updated
 - README badges for CI, license and security policy
-
 - ROI model: low/base/high scenarios with adoption ramp and realization, full build and run costs, NPV, ROI, payback, break-even improvement, suggested scorecard scores; worked example and 21 tests
 - Use-case scorecard: new run-cost criterion; guidance on calibrating thresholds, pilot exit criteria and benefits reviews; examples linked to the ROI model
 - START-HERE guide: glossary, MCP request-flow diagram, learning path and exercises
