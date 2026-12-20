@@ -15,7 +15,7 @@ Requires Node.js 20+ and pnpm (`npm install -g pnpm`).
 ```bash
 cd mcp/typescript-starter
 pnpm install
-pnpm test        # 50 tests: unit, security and end-to-end MCP calls
+pnpm test        # 53 tests: unit, security and end-to-end MCP calls
 pnpm build
 ```
 
@@ -30,7 +30,7 @@ pnpm inspect
 | Mode | For | Authentication | Start with |
 | --- | --- | --- | --- |
 | **stdio** (default) | Local clients: Claude Desktop, Claude Code | None needed: the user's own machine is the trust boundary | `pnpm start` |
-| **http** | Remote clients and shared deployments | API key per client, required | `pnpm start:http` |
+| **http** | Remote clients and shared deployments | API key per client, required | `pnpm start:http` (or `MCP_TRANSPORT=http`) |
 
 Both modes apply rate limits and write the audit log.
 
@@ -93,6 +93,7 @@ The image runs as a non-root user and has a health check on `/healthz`.
 | --- | --- | --- |
 | 403 "Host not allowed" | `ALLOWED_HOSTS` doesn't match the address clients use | Set it to the bare hostname, e.g. `my-app.onrender.com`. The audit log shows the host that was rejected. |
 | 401 "Unauthorized" | Missing key, or key doesn't match `MCP_API_KEYS` | Send `Authorization: Bearer <key>`; check the config entry has no spaces |
+| 429 "Too many failed authentication attempts" | Repeated requests with a missing or wrong key | Fix the key; the block lifts within a minute |
 | Timeout on first call | Free hosting tiers sleep when idle | Retry after a minute, or use an always-on instance |
 
 ## Tools
@@ -115,6 +116,7 @@ The sample data is a fictional catalog of 12 office products in
 | Rate limits | Token bucket per client (default: bursts of 30, then 1 call a second). Over the limit, the call returns a retry hint. | [`src/rateLimit.ts`](src/rateLimit.ts) |
 | Input validation | Every input has a type, length or range limit, checked before your code runs. | [`src/server.ts`](src/server.ts) |
 | Safe errors | Internal errors go to the audit log in full; the client sees a generic message, so hostnames and stack traces don't leak. | [`src/server.ts`](src/server.ts) |
+| Failed-auth throttling | Repeated bad or missing keys from one address get 429 after a burst of 20, and stop being written to the audit log, so they can't flood it. Valid keys are never throttled. | [`src/http.ts`](src/http.ts) |
 | Request limits | 1 MB body limit, POST only, unknown paths return 404. | [`src/http.ts`](src/http.ts) |
 | DNS rebinding protection | Only `ALLOWED_HOSTS` are served. Binds to 127.0.0.1 by default. | [`src/http.ts`](src/http.ts) |
 | Read-only tools | Annotated as read-only and non-destructive, so clients can approve them with less friction. | [`src/server.ts`](src/server.ts) |

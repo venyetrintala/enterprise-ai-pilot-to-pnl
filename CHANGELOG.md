@@ -2,6 +2,14 @@
 
 Newest first. Versions follow [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- MCP starter security fixes from a review: failed-auth throttling per address (429 and no audit flooding), linear-time host parsing, no key details in startup or error messages (closes three CodeQL alerts)
+- MCP starter: `pnpm start:http` works on Windows (`--http` flag); MCP Inspector pinned; TypeScript 7, Vitest 5, MCP SDK 1.32.3; 53 tests
+- ROI model rejects fractional horizons and adoption lists longer than the horizon
+- Dependabot keeps Node 22 and matching type definitions; CI actions updated
+- README badges for CI, license and security policy
+
 ## v0.1.0 (2026-12-13)
 
 First public release.

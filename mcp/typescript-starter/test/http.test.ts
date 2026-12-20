@@ -112,6 +112,38 @@ describe("http transport", () => {
     expect(res.status).toBe(400);
   });
 
+  it("throttles repeated failed authentication without logging each attempt", async () => {
+    const throttled = createHttpApp({
+      catalog,
+      apiKeys: parseApiKeys(`analyst:${hashKey(KEY)}`),
+      audit: new AuditLogger(sink),
+      authFailureLimiter: new TokenBucketLimiter({ capacity: 3, refillPerSecond: 0.001 }),
+    });
+    await new Promise<void>((resolve) => throttled.listen(0, "127.0.0.1", resolve));
+    const url = `http://127.0.0.1:${(throttled.address() as AddressInfo).port}/mcp`;
+    const statuses = [];
+    for (let i = 0; i < 5; i++) {
+      statuses.push((await fetch(url, { method: "POST", headers: { Authorization: "Bearer mcp_wrong-key-000000000000" } })).status);
+    }
+    expect(statuses).toEqual([401, 401, 401, 429, 429]);
+    const denials = sink.events().filter((e) => e.outcome === "auth_denied");
+    expect(denials).toHaveLength(3);
+
+    // A valid key still works while failures are throttled.
+    const ok = await fetch(url, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${KEY}`,
+        "Content-Type": "application/json",
+        Accept: "application/json, text/event-stream",
+      },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "ping" }),
+    });
+    expect(ok.status).toBe(200);
+    throttled.closeAllConnections();
+    await new Promise<void>((resolve) => throttled.close(() => resolve()));
+  });
+
   it("answers health checks without a key, and 404s unknown paths", async () => {
     expect((await fetch(`${base}/healthz`)).status).toBe(200);
     expect((await fetch(`${base}/admin`)).status).toBe(404);

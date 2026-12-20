@@ -15,7 +15,7 @@ import type { AuditLogger } from "./audit.js";
 import { type ApiKeyEntry, authenticate } from "./auth.js";
 import type { Product } from "./catalog.js";
 import { normalizeHost } from "./config.js";
-import type { TokenBucketLimiter } from "./rateLimit.js";
+import { TokenBucketLimiter } from "./rateLimit.js";
 import { createServer } from "./server.js";
 
 export const MAX_BODY_BYTES = 1_000_000;
@@ -27,6 +27,18 @@ export interface HttpOptions {
   limiter?: TokenBucketLimiter;
   /** Host headers to accept, e.g. ["localhost:3000"]. Guards against DNS rebinding. */
   allowedHosts?: string[];
+  /**
+   * Caps failed authentication per remote address, so bad requests can't
+   * flood the audit log or tie up the server. Valid keys are never affected.
+   * Behind a load balancer every request shares one address, which makes
+   * this a global cap on failures: the safe outcome.
+   */
+  authFailureLimiter?: TokenBucketLimiter;
+}
+
+/** Default: bursts of 20 failures, then one every 2 seconds per address. */
+export function defaultAuthFailureLimiter(): TokenBucketLimiter {
+  return new TokenBucketLimiter({ capacity: 20, refillPerSecond: 0.5 });
 }
 
 function sendJsonRpcError(res: ServerResponse, status: number, message: string, headers = {}): void {
@@ -53,6 +65,8 @@ export function createHttpApp(options: HttpOptions): Server {
     throw new Error("HTTP mode requires at least one API key in MCP_API_KEYS");
   }
 
+  const failures = options.authFailureLimiter ?? defaultAuthFailureLimiter();
+
   return createHttpServer(async (req, res) => {
     const url = new URL(req.url ?? "/", "http://localhost");
 
@@ -78,6 +92,14 @@ export function createHttpApp(options: HttpOptions): Server {
 
     const clientId = authenticate(req.headers.authorization, options.apiKeys);
     if (!clientId) {
+      const throttle = failures.take(req.socket.remoteAddress ?? "unknown");
+      if (!throttle.allowed) {
+        // Too many failures: refuse cheaply and skip the audit line.
+        sendJsonRpcError(res, 429, "Too many failed authentication attempts", {
+          "Retry-After": String(throttle.retryAfterSeconds),
+        });
+        return;
+      }
       options.audit?.log({
         event: "auth",
         client_id: "anonymous",

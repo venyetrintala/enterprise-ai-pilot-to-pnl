@@ -104,6 +104,8 @@ def test_scenarios_must_be_ordered():
         {"adoption": [0.5, 2]},
         {"baseline__volume_per_year": "lots"},
         {"horizon_years": 0},
+        {"horizon_years": 2.5},
+        {"adoption": [0.5, 0.8]},
     ],
 )
 def test_invalid_inputs_are_rejected(change):

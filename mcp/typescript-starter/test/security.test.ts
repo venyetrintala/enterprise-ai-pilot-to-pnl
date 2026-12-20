@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { AuditLogger, memorySink, sanitize } from "../src/audit.js";
 import { authenticate, hashKey, parseApiKeys } from "../src/auth.js";
-import { loadConfig } from "../src/config.js";
+import { loadConfig, normalizeHost } from "../src/config.js";
 import { TokenBucketLimiter } from "../src/rateLimit.js";
 
 const KEY_A = "mcp_test-key-for-client-a-0001";
@@ -118,6 +118,25 @@ describe("config", () => {
       loadConfig({ ALLOWED_HOSTS: "https://My-App.onrender.com/, http://localhost:3000/mcp, example.com:443" })
         .ALLOWED_HOSTS,
     ).toEqual(["my-app.onrender.com", "localhost:3000", "example.com"]);
+  });
+
+  it("normalizes hosts in linear time, even for hostile input", () => {
+    const hostile = `a${"/".repeat(100_000)}\u2028`;
+    const started = performance.now();
+    normalizeHost(hostile);
+    expect(performance.now() - started).toBeLessThan(50);
+    expect(normalizeHost("HTTP://Example.com:80/path")).toBe("example.com");
+  });
+
+  it("never echoes key config in error messages", () => {
+    const secretish = "my-client:abcdef0123456789-not-a-valid-hash";
+    expect(() => parseApiKeys(secretish)).toThrow(/entry #1/);
+    try {
+      parseApiKeys(secretish);
+    } catch (err) {
+      expect(String(err)).not.toContain("abcdef");
+      expect(String(err)).not.toContain("my-client");
+    }
   });
 
   it("parses allowed hosts", () => {

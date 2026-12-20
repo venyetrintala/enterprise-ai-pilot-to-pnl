@@ -1,5 +1,9 @@
 # enterprise-ai-pilot-to-pnl
 
+[![CI](https://github.com/venyetrintala/enterprise-ai-pilot-to-pnl/actions/workflows/ci.yml/badge.svg)](https://github.com/venyetrintala/enterprise-ai-pilot-to-pnl/actions/workflows/ci.yml)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![Security policy](https://img.shields.io/badge/security-policy-brightgreen.svg)](SECURITY.md)
+
 Field-tested tools for taking enterprise AI from pilot to P&L.
 
 Most enterprise AI stalls between a good demo and a measurable result.
@@ -38,7 +42,7 @@ python templates/use-case-scorecard/score.py templates/use-case-scorecard/exampl
 # Model the ROI of one of them
 python templates/roi-model/roi.py templates/roi-model/examples/support-reply-drafting.yaml
 
-# Run the MCP server's 50 tests (needs Node.js 20+ and pnpm)
+# Run the MCP server's 53 tests (needs Node.js 20+ and pnpm)
 cd mcp/typescript-starter && pnpm install && pnpm test
 ```
 

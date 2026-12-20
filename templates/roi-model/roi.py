@@ -134,7 +134,10 @@ def model_use_case(data: dict) -> Result:
     if not name:
         raise RoiError(f"{source}: 'name' is required")
 
-    horizon = int(_number(data, "horizon_years", source, minimum=1, maximum=10))
+    horizon_value = _number(data, "horizon_years", source, minimum=1, maximum=10)
+    if not horizon_value.is_integer():
+        raise RoiError(f"{source}: 'horizon_years' must be a whole number of years, got {horizon_value:g}")
+    horizon = int(horizon_value)
     rate = _number(data, "discount_rate", source, maximum=1)
     volume = _number(data, "baseline.volume_per_year", source)
     minutes = _number(data, "baseline.minutes_per_unit", source)
@@ -151,6 +154,11 @@ def model_use_case(data: dict) -> Result:
     for i, a in enumerate(adoption):
         if isinstance(a, bool) or not isinstance(a, (int, float)) or not 0 <= a <= 1:
             raise RoiError(f"{source}: adoption year {i + 1} must be between 0 and 1, got {a!r}")
+    if len(adoption) > horizon:
+        raise RoiError(
+            f"{source}: 'adoption' lists {len(adoption)} years but horizon_years is {horizon}; "
+            "remove the extra years or raise the horizon"
+        )
     # Hold the last year's adoption flat for any remaining years.
     ramp = [float(adoption[min(i, len(adoption) - 1)]) for i in range(horizon)]
 

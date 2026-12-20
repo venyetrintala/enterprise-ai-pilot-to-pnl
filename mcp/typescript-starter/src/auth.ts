@@ -30,18 +30,19 @@ export function parseApiKeys(config: string | undefined): ApiKeyEntry[] {
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean)
-    .map((pair) => {
+    .map((pair, index) => {
       const sep = pair.lastIndexOf(":");
       const clientId = pair.slice(0, sep);
       const hash = pair.slice(sep + 1);
       if (sep <= 0 || !CLIENT_ID.test(clientId) || !SHA256_HEX.test(hash)) {
-        throw new Error(`Invalid MCP_API_KEYS entry "${pair.slice(0, 20)}…": expected client-id:sha256-hex`);
+        // Report the position only, never the entry itself.
+        throw new Error(`Invalid MCP_API_KEYS entry #${index + 1}: expected client-id:sha256-hex`);
       }
       return { clientId, hash: Buffer.from(hash, "hex") };
     });
   const ids = new Set<string>();
   for (const e of entries) {
-    if (ids.has(e.clientId)) throw new Error(`Duplicate client id in MCP_API_KEYS: ${e.clientId}`);
+    if (ids.has(e.clientId)) throw new Error("Duplicate client id in MCP_API_KEYS");
     ids.add(e.clientId);
   }
   return entries;

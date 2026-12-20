@@ -10,12 +10,16 @@ import { z } from "zod";
  * slips still work: "https://example.com/" becomes "example.com".
  */
 export function normalizeHost(value: string): string {
-  return value
-    .trim()
-    .toLowerCase()
-    .replace(/^[a-z]+:\/\//, "")
-    .replace(/\/.*$/, "")
-    .replace(/:(80|443)$/, "");
+  // Plain string operations rather than regular expressions: this runs on
+  // the client-supplied Host header, so it must stay linear-time.
+  let host = value.trim().toLowerCase().slice(0, 300);
+  const scheme = host.indexOf("://");
+  if (scheme !== -1) host = host.slice(scheme + 3);
+  const slash = host.indexOf("/");
+  if (slash !== -1) host = host.slice(0, slash);
+  if (host.endsWith(":80")) host = host.slice(0, -3);
+  else if (host.endsWith(":443")) host = host.slice(0, -4);
+  return host;
 }
 
 const ConfigSchema = z.object({

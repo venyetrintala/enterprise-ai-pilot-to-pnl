@@ -14,22 +14,22 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/index.js",
-    "start:http": "MCP_TRANSPORT=http node dist/index.js",
+    "start:http": "node dist/index.js --http",
     "dev": "tsx src/index.ts",
     "lint": "tsc --noEmit",
     "test": "vitest run",
     "generate-key": "tsx scripts/generate-key.ts",
-    "inspect": "npx @modelcontextprotocol/inspector tsx src/index.ts"
+    "inspect": "npx @modelcontextprotocol/inspector@2.20.0 tsx src/index.ts"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "zod": "^4"
   },
   "devDependencies": {
-    "@types/node": "^22",
+    "@types/node": "^22.20.8",
     "tsx": "^4.23.16",
-    "typescript": "^5",
-    "vitest": "^4"
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@9.15.9"
 }

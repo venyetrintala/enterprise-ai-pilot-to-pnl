@@ -5,6 +5,7 @@
  * - stdio (default): for local clients such as Claude Desktop and Claude Code.
  *   The user's own machine is the trust boundary, so there is no API key.
  * - http: for remote clients. Requires API keys; refuses to start without them.
+ *   Choose it with MCP_TRANSPORT=http or the --http flag (works on every OS).
  *
  * Both modes apply rate limits and write an audit log. In stdio mode,
  * stdout carries the protocol, so all logging goes to stderr or a file.
@@ -19,7 +20,10 @@ import { TokenBucketLimiter } from "./rateLimit.js";
 import { createServer, SERVER_NAME, SERVER_VERSION } from "./server.js";
 
 async function main(): Promise<void> {
-  const config = loadConfig();
+  const config = loadConfig({
+    ...process.env,
+    ...(process.argv.includes("--http") ? { MCP_TRANSPORT: "http" } : {}),
+  });
   const catalog = config.CATALOG_PATH ? loadCatalog(config.CATALOG_PATH) : loadCatalog();
   const audit = new AuditLogger(config.AUDIT_LOG_PATH ? fileSink(config.AUDIT_LOG_PATH) : stderrSink);
   const limiter = new TokenBucketLimiter({
@@ -32,7 +36,8 @@ async function main(): Promise<void> {
     const apiKeys = parseApiKeys(config.MCP_API_KEYS);
     const app = createHttpApp({ catalog, apiKeys, audit, limiter, allowedHosts: config.ALLOWED_HOSTS });
     app.listen(config.PORT, config.HOST, () => {
-      console.error(`${banner} listening on http://${config.HOST}:${config.PORT}/mcp (${apiKeys.length} client keys)`);
+      // Deliberately says nothing about the configured keys.
+      console.error(`${banner} listening on http://${config.HOST}:${config.PORT}/mcp with API-key authentication`);
     });
     const shutdown = () => app.close(() => process.exit(0));
     process.on("SIGINT", shutdown);

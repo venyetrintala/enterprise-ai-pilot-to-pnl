@@ -9,6 +9,10 @@ updates:
     groups:
       npm-dependencies:
         patterns: ["*"]
+    ignore:
+      # Type definitions must match the Node version the server runs on (22).
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     open-pull-requests-limit: 5
 
   - package-ecosystem: github-actions
@@ -23,3 +27,7 @@ updates:
     directory: /mcp/typescript-starter
     schedule:
       interval: weekly
+    ignore:
+      # Stay on Node 22 (LTS). Move to the next LTS deliberately, not by bot.
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
