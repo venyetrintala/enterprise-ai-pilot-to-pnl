@@ -21,6 +21,7 @@ explanations, a glossary, and hands-on exercises.
 | [Use-case scorecard](templates/use-case-scorecard/) | Decide Go, Pilot or Park for an AI idea, with the reasoning written down | Python |
 | [ROI model](templates/roi-model/) | Put numbers on it: benefit range, full costs, NPV, payback, and the break-even the pilot must beat | Python |
 | [Enterprise MCP server starter](mcp/typescript-starter/) | Give an AI assistant safe access to an internal system, with auth, audit logs and rate limits | TypeScript |
+| [AI use-case review skill](skills/ai-use-case-review/) | Let Claude run the scorecard and ROI model for you and write a one-page Go / Pilot / Park memo | Agent skill |
 
 They work as one flow:
 
@@ -51,11 +52,13 @@ cd mcp/typescript-starter && pnpm install && pnpm test
 - [x] Use-case scorecard: rubric, template and scoring script
 - [x] ROI model: scenarios, payback, break-even, scorecard inputs
 - [x] v0.1.0: Enterprise MCP server starter with auth, audit logs and rate limits
-- [ ] FDE engagement playbook: discovery, scoping, deployment and handoff checklists
-- [ ] AI use-case review agent skill
+- [x] AI use-case review agent skill
+- [ ] Evaluation harness and eval-set-builder skill
+- [ ] Governance checklist and security-review-prep skill
+- [ ] Executive readout skill: pilot results to a go/no-go memo
+- [ ] FDE engagement playbook: discovery, data readiness, rollout and handoff
 - [ ] Model fallback routing
 - [ ] Token and cost metering per client
-- [ ] Evaluation harness and governance checklist
 
 See [CHANGELOG.md](CHANGELOG.md) for what has shipped.
 

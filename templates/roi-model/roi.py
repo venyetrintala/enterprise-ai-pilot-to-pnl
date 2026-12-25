@@ -354,7 +354,8 @@ def main(argv: list[str] | None = None) -> int:
         args.summary_dir.mkdir(parents=True, exist_ok=True)
         for r in results:
             (args.summary_dir / f"{slug(r.name)}.md").write_text(format_summary(r), encoding="utf-8")
-        print(f"\nWrote {len(results)} summaries to {args.summary_dir}/", file=sys.stderr)
+        noun = "summary" if len(results) == 1 else "summaries"
+        print(f"\nWrote {len(results)} {noun} to {args.summary_dir}/", file=sys.stderr)
     return 0
 
 

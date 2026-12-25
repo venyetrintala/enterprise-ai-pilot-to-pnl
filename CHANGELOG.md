@@ -2,6 +2,12 @@
 
 Newest first. Versions follow [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- AI use-case review agent skill: gathers the numbers, runs the bundled ROI model and scorecard, and writes a one-page Go / Pilot / Park memo; self-contained for Claude Code and Claude apps; worked example; tests keep its bundled scripts in sync with the repo's tools
+- Scorecard and ROI model print "1 summary" rather than "1 summaries"
+- Roadmap reorganized around the FDE lifecycle
+
 ## v0.1.0 (2026-12-20)
 
 First public release.

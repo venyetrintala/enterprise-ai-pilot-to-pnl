@@ -1,0 +1,29 @@
+# Copy this file, rename it after your use case, and fill it in.
+# Score every criterion 1-5 using the anchors in scorecard.md.
+# 5 is always the best outcome for the business (in Risk, 5 = LOW risk).
+# Evidence is one line: what makes you confident in the score.
+
+name: ""
+owner: ""          # the person accountable for the outcome
+summary: ""        # one or two sentences: who uses it, what it does, why it matters
+
+scores:
+  value:
+    business_impact:      { score: 0, evidence: "" }   # tip: scripts/roi.py suggests this score
+    measurability:        { score: 0, evidence: "" }
+    strategic_fit:        { score: 0, evidence: "" }
+  feasibility:
+    data_readiness:       { score: 0, evidence: "" }
+    technical_complexity: { score: 0, evidence: "" }
+    integration:          { score: 0, evidence: "" }
+    run_cost:             { score: 0, evidence: "" }   # tip: scripts/roi.py suggests this score
+  risk:
+    data_sensitivity:     { score: 0, evidence: "" }
+    error_impact:         { score: 0, evidence: "" }
+    regulatory_exposure:  { score: 0, evidence: "" }
+  adoption:
+    workflow_fit:         { score: 0, evidence: "" }
+    executive_sponsor:    { score: 0, evidence: "" }
+    user_readiness:       { score: 0, evidence: "" }
+
+known_risks: []    # optional: risks you already know about, one per line

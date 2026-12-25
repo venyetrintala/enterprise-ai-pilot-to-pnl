@@ -1,0 +1,32 @@
+# Copy this file, rename it after your use case, and fill it in.
+# Every number should come from a measurement or a named source, not a guess.
+# Where you must estimate, use the low / base / high range to show it.
+
+name: ""
+owner: ""                    # the person accountable for the benefit
+horizon_years: 3             # how many years to model (1-10)
+discount_rate: 0.10          # your finance team's hurdle rate
+
+baseline:                    # how the work runs today, before AI
+  volume_per_year: 0         # units of work: tickets, invoices, contracts, calls
+  minutes_per_unit: 0        # average human time per unit
+  loaded_cost_per_hour: 0    # salary + benefits + overhead
+
+improvement:                 # share of time saved per unit that uses AI (0-1)
+  low: 0
+  base: 0
+  high: 0
+
+adoption: [0.5, 0.8, 0.9]    # share of volume using it, by year; the last value holds for later years
+realization: 0.5             # share of saved time that becomes money (0-1). Be honest: idle time is not savings
+
+costs:
+  build_one_time: 0          # engineering, integration, evaluation, security review
+  change_one_time: 0         # training, rollout, process changes
+  model_cost_per_unit: 0     # model and retrieval cost per unit of work
+  platform_per_year: 0       # hosting, monitoring, licences
+  people_per_year: 0         # ongoing owner for evals, prompts, data upkeep
+
+other_annual_benefits: []    # optional, at full adoption: - { name: "Lower attrition", amount: 40000 }
+
+assumptions: []              # what must be true; each becomes something the pilot measures
